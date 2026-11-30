@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}Active members{% endblock %}
+{% block card_class %}wide{% endblock %}
+{% block content %}
+{% set page_title = "Active members" %}
+{% include "_header.html" %}
+<section>
+  <h2>Members with more loans than the average</h2>
+  {{ table([('member_id', 'ID'), ('name', 'Name'), ('loans', 'Loans'), ('average_loans', 'Average loans')], above_average, 'No member is above the average.') }}
+</section>
+<section>
+  <h2>Authors with at least one borrowed book</h2>
+  {{ table([('author_id', 'ID'), ('author', 'Author')], active_authors, 'No author has a borrowed book.') }}
+</section>
+{% endblock %}

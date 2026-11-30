@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}Above the average{% endblock %}
+{% block card_class %}wide{% endblock %}
+{% block content %}
+{% set page_title = "Above the average" %}
+{% include "_header.html" %}
+<section>
+  <h2>Books that cost more than the library average</h2>
+  {{ table([('title', 'Title'), ('price', 'Price'), ('average_price', 'Library average')], books, 'No book is above the average price.') }}
+</section>
+{% endblock %}

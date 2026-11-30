@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}Countries and people{% endblock %}
+{% block card_class %}wide{% endblock %}
+{% block content %}
+{% set page_title = "Countries and people" %}
+{% include "_header.html" %}
+<section>
+  <h2>Countries of authors and publishers</h2>
+  {{ table([('country', 'Country')], all_countries, 'No countries yet.') }}
+</section>
+<section>
+  <h2>Countries with both authors and publishers</h2>
+  {{ table([('country', 'Country')], both_countries, 'No common country.') }}
+</section>
+<section>
+  <h2>Countries with an author but no publisher</h2>
+  {{ table([('country', 'Country')], author_only, 'No author-only country.') }}
+</section>
+<section>
+  <h2>Authors and members</h2>
+  {{ table([('name', 'Name'), ('type', 'Type')], people, 'No people yet.') }}
+</section>
+{% endblock %}

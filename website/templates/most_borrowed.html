@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}Reviews{% endblock %}
+{% block card_class %}wide{% endblock %}
+{% block content %}
+{% set page_title = "Reviews" %}
+{% include "_header.html" %}
+<section>
+  <h2>Books and their review summary</h2>
+  {{ table([('book_id', 'ID'), ('title', 'Title'), ('reviews', 'Reviews'), ('average_rating', 'Average rating'), ('rating_level', 'Level')], review_report, 'No books yet.') }}
+</section>
+<section>
+  <h2>Books above the average rating</h2>
+  {{ table([('book_id', 'ID'), ('title', 'Title'), ('average_rating', 'Average rating')], better_books, 'No book is above the average rating.') }}
+</section>
+{% endblock %}

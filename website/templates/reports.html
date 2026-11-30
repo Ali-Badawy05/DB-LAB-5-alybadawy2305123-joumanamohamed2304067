@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block title %}Best of the category{% endblock %}
+{% block card_class %}wide{% endblock %}
+{% block content %}
+{% set page_title = "Best of the category" %}
+{% include "_header.html" %}
+<section>
+  <h2>Most expensive book in each category</h2>
+  {{ table([('category', 'Category'), ('title', 'Title'), ('price', 'Price')], best_category, 'No books yet.') }}
+</section>
+<section>
+  <h2>Books above their category average</h2>
+  {{ table([('category', 'Category'), ('title', 'Title'), ('price', 'Price')], above_category, 'No book is above its category average.') }}
+</section>
+{% endblock %}
